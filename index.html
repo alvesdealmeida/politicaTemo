@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 EDUC Games — Política de Privacidade & Termos de Uso</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #1e3a5f;
+    --navy2:  #15294a;
+    --teal:   #0ea5e9;
+    --amber:  #f59e0b;
+    --green:  #10b981;
+    --coral:  #f43f5e;
+    --purple: #8b5cf6;
+    --cream:  #fef9f0;
+    --white:  #ffffff;
+    --text:   #1e293b;
+    --muted:  #64748b;
+    --border: #e2e8f0;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy2) 0%, var(--navy) 60%, #1a3d6e 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 48px 24px 60px;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,165,233,0.18) 0%, transparent 70%);
+    top: -200px; right: -100px;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,158,11,0.12) 0%, transparent 70%);
+    bottom: -120px; left: -60px;
+    pointer-events: none;
+  }
+  .hero-dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  .float-items { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .fi {
+    position: absolute; font-size: 1.6rem; opacity: 0.13;
+    animation: floatItem var(--d,6s) ease-in-out infinite;
+    animation-delay: var(--dl,0s);
+  }
+  @keyframes floatItem {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-18px) rotate(8deg); }
+  }
+
+  .logo-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: rgba(255,255,255,0.92);
+    font-size: 0.7rem; font-weight: 800;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 100px;
+    margin-bottom: 18px;
+    animation: fadeDown .6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 12px;
+    animation: fadeDown .7s .1s ease both;
+  }
+  .hero h1 em { color: var(--amber); font-style: normal; }
+  .hero-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.92rem; font-weight: 600;
+    max-width: 560px; margin: 0 auto 24px;
+    animation: fadeDown .7s .2s ease both;
+  }
+
+  .last-updated {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(14,165,233,0.18);
+    border: 1px solid rgba(14,165,233,0.35);
+    color: #7dd3fc;
+    font-size: 0.72rem; font-weight: 700;
+    padding: 5px 14px; border-radius: 100px;
+    animation: fadeDown .7s .3s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* wave */
+  .wave-sep {
+    height: 20px;
+    background: linear-gradient(180deg, #1a3d6e 0%, var(--cream) 100%);
+  }
+
+  /* ── NAV ÍNDICE ─────────────────── */
+  .nav-index {
+    max-width: 900px;
+    margin: 36px auto 0;
+    padding: 0 24px;
+    animation: fadeUp .6s .2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .nav-index-inner {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 24px rgba(30,58,95,0.08);
+  }
+  .nav-index-inner h3 {
+    font-size: 0.75rem; font-weight: 800;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 16px;
+  }
+  .nav-links {
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .nav-links a {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    font-size: 0.8rem; font-weight: 700;
+    padding: 7px 14px; border-radius: 100px;
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .nav-links a:hover {
+    background: var(--navy); color: var(--white);
+    border-color: var(--navy);
+  }
+
+  /* ── CONTEÚDO ────────────────────── */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Destaque verde — SEM coleta */
+  .highlight-box {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    border: 2px solid #10b981;
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    display: flex; align-items: flex-start; gap: 18px;
+    animation: fadeUp .5s .1s ease both;
+  }
+  .highlight-box .hl-icon {
+    font-size: 2.4rem; flex-shrink: 0; line-height: 1;
+  }
+  .highlight-box h2 {
+    font-size: 1.05rem; font-weight: 900;
+    color: #065f46; margin-bottom: 6px;
+  }
+  .highlight-box p {
+    font-size: 0.88rem; color: #047857; line-height: 1.6;
+  }
+
+  /* Seções */
+  .section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(30,58,95,0.06);
+    animation: fadeUp .5s ease both;
+    scroll-margin-top: 24px;
+  }
+
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .ic-teal   { background: rgba(14,165,233,0.12); }
+  .ic-green  { background: rgba(16,185,129,0.12); }
+  .ic-amber  { background: rgba(245,158,11,0.12); }
+  .ic-navy   { background: rgba(30,58,95,0.10); }
+  .ic-coral  { background: rgba(244,63,94,0.10); }
+  .ic-purple { background: rgba(139,92,246,0.10); }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; color: var(--navy);
+  }
+  .section-num {
+    font-size: 0.65rem; font-weight: 800;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section p {
+    font-size: 0.9rem; line-height: 1.8;
+    color: #374151; margin-bottom: 14px;
+  }
+  .section p:last-child { margin-bottom: 0; }
+
+  .section ul {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 10px;
+    margin: 12px 0;
+  }
+  .section ul li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.88rem; line-height: 1.6; color: #374151;
+  }
+  .section ul li::before {
+    content: '✓';
+    display: flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--green); color: var(--white);
+    font-size: 0.65rem; font-weight: 900;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .section ul li.no::before {
+    content: '✕';
+    background: var(--coral);
+  }
+  .section ul li.info::before {
+    content: 'i';
+    background: var(--teal);
+    font-style: italic;
+  }
+
+  /* Pill destaque inline */
+  .pill {
+    display: inline-block;
+    font-size: 0.74rem; font-weight: 800;
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .pill-green  { background: #d1fae5; color: #065f46; }
+  .pill-amber  { background: #fef3c7; color: #92400e; }
+  .pill-teal   { background: #e0f2fe; color: #0c4a6e; }
+  .pill-coral  { background: #ffe4e6; color: #9f1239; }
+
+  /* Tabela cookies */
+  .cookie-table {
+    width: 100%; border-collapse: collapse;
+    margin: 16px 0; font-size: 0.84rem;
+  }
+  .cookie-table th {
+    background: var(--navy2); color: var(--white);
+    padding: 10px 14px; text-align: left;
+    font-size: 0.75rem; font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  .cookie-table th:first-child { border-radius: 10px 0 0 0; }
+  .cookie-table th:last-child  { border-radius: 0 10px 0 0; }
+  .cookie-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: #374151; vertical-align: top;
+  }
+  .cookie-table tr:last-child td { border-bottom: none; }
+  .cookie-table tr:nth-child(even) td { background: #f8fafc; }
+
+  /* Contato card */
+  .contact-card {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 22px 24px;
+    display: flex; align-items: center; gap: 16px;
+    margin-top: 20px; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .contact-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(14,165,233,0.15);
+  }
+  .contact-card .cc-icon { font-size: 2rem; flex-shrink: 0; }
+  .contact-card .cc-text h4 {
+    font-size: 0.9rem; font-weight: 900;
+    color: var(--navy); margin-bottom: 3px;
+  }
+  .contact-card .cc-text p {
+    font-size: 0.8rem; color: var(--muted); margin: 0;
+  }
+
+  /* Rodapé */
+  footer {
+    background: var(--navy2);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  footer strong { color: rgba(255,255,255,0.85); }
+  footer a {
+    color: var(--teal); text-decoration: none;
+    border-bottom: 1px solid rgba(14,165,233,0.4);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .hero { padding: 32px 16px 44px; }
+    .highlight-box { flex-direction: column; gap: 12px; padding: 22px 20px; }
+    .section { padding: 22px 18px; }
+    .nav-index-inner { padding: 20px 18px; }
+    .cookie-table { font-size: 0.76rem; }
+    .cookie-table td, .cookie-table th { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ─────────────────────────────────────────────────────── -->
+<header class="hero">
+  <div class="hero-dots"></div>
+  <div class="float-items">
+    <div class="fi" style="left:4%;top:18%;--d:7s;--dl:0s">🔒</div>
+    <div class="fi" style="left:12%;top:62%;--d:5s;--dl:1s">📄</div>
+    <div class="fi" style="left:88%;top:14%;--d:6s;--dl:.5s">🛡️</div>
+    <div class="fi" style="left:82%;top:65%;--d:8s;--dl:2s">⚖️</div>
+    <div class="fi" style="left:50%;top:8%;--d:5.5s;--dl:1.5s">🎓</div>
+    <div class="fi" style="left:70%;top:40%;--d:9s;--dl:.3s">✅</div>
+    <div class="fi" style="left:22%;top:40%;--d:6.5s;--dl:2.5s">📚</div>
+  </div>
+
+  <div class="logo-badge">🎓 EDUC Plataforma de Aprendizagem</div>
+  <h1>Política de Privacidade<br><em>&amp; Termos de Uso</em></h1>
+  <p class="hero-sub">
+    Transparência total sobre como a plataforma funciona e quais são os seus direitos como usuário.
+  </p>
+  <div class="last-updated">📅 Última atualização: Agosto de 2026</div>
+</header>
+<div class="wave-sep"></div>
+
+<!-- ── ÍNDICE ─────────────────────────────────────────────────── -->
+<nav class="nav-index">
+  <div class="nav-index-inner">
+    <h3>📋 Índice rápido</h3>
+    <div class="nav-links">
+      <a href="#sec-dados">🔒 Coleta de Dados</a>
+      <a href="#sec-cookies">🍪 Cookies</a>
+      <a href="#sec-terceiros">🔗 Serviços de Terceiros</a>
+      <a href="#sec-conteudo">🎮 Conteúdo</a>
+      <a href="#sec-pagamentos">💳 Jogos Premium e Pagamentos</a>
+      <a href="#sec-termos">⚖️ Termos de Uso</a>
+      <a href="#sec-criancas">👧 Proteção Infantil</a>
+      <a href="#sec-alteracoes">🔄 Alterações</a>
+      <a href="#sec-contato">✉️ Contato</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── CONTEÚDO ─────────────────────────────────────────────── -->
+<div class="content">
+
+  <!-- Destaque principal -->
+  <div class="highlight-box">
+    <div class="hl-icon">🛡️</div>
+    <div>
+      <h2>Navegar e jogar não exige nenhum dado pessoal</h2>
+      <p>
+        A EDUC Games não solicita, armazena nem processa qualquer informação pessoal de seus visitantes —
+        como nome, e-mail, CPF, endereço ou qualquer outro dado identificável. Você pode navegar e jogar
+        com total tranquilidade e anonimato, sem cadastro e sem login.
+      </p>
+      <p>
+        A única exceção é a <strong>compra de um jogo premium</strong>: nesse caso, o pagamento acontece no
+        ambiente do intermediador de pagamentos, e não nesta plataforma. Os detalhes estão na
+        <a href="#sec-pagamentos"><strong>Seção 05</strong></a>.
+      </p>
+    </div>
+  </div>
+
+  <!-- 1. COLETA DE DADOS -->
+  <section class="section" id="sec-dados">
+    <div class="section-header">
+      <div class="section-icon ic-green">🔒</div>
+      <div>
+        <div class="section-num">Seção 01</div>
+        <h2>Coleta e Tratamento de Dados</h2>
+      </div>
+    </div>
+
+    <p>
+      A plataforma <strong>EDUC Games</strong> foi desenvolvida com o compromisso de preservar a privacidade dos seus usuários.
+      Por isso, ela <strong>não coleta, não armazena e não processa nenhum dado pessoal</strong>, em conformidade com a
+      Lei Geral de Proteção de Dados Pessoais (<span class="pill pill-teal">LGPD — Lei nº 13.709/2018</span>).
+    </p>
+    <p>Especificamente, esta plataforma <strong>não solicita nem obtém</strong>:</p>
+    <ul>
+      <li class="no">Nome, sobrenome ou qualquer identificação pessoal</li>
+      <li class="no">Endereço de e-mail ou número de telefone</li>
+      <li class="no">CPF, RG ou qualquer documento de identificação</li>
+      <li class="no">Localização geográfica do usuário</li>
+      <li class="no">Informações financeiras: números de cartão, conta bancária ou chave Pix do usuário</li>
+      <li class="no">Dados de desempenho, progresso ou histórico de jogo vinculados a um usuário</li>
+    </ul>
+    <p>
+      Como consequência, não há necessidade de cadastro, login ou criação de conta para acessar o conteúdo
+      gratuito da plataforma. Esse acesso é totalmente livre e anônimo.
+    </p>
+    <p>
+      <strong>Na compra de um jogo premium</strong>, o pagamento é processado por um intermediador de pagamentos
+      externo. A EDUC Games <strong>não recebe, não vê e não guarda</strong> os dados do cartão ou da conta do
+      comprador — esses dados ficam no ambiente do intermediador, que possui política de privacidade própria.
+      Do lado da EDUC Games, fica apenas o e-mail informado para o envio do acesso e o registro da compra,
+      usados exclusivamente para entregar o produto e dar suporte. Veja a
+      <a href="#sec-pagamentos"><strong>Seção 05</strong></a>.
+    </p>
+  </section>
+
+  <!-- 2. COOKIES -->
+  <section class="section" id="sec-cookies">
+    <div class="section-header">
+      <div class="section-icon ic-amber">🍪</div>
+      <div>
+        <div class="section-num">Seção 02</div>
+        <h2>Cookies e Armazenamento Local</h2>
+      </div>
+    </div>
+
+    <p>
+      A plataforma em si não utiliza cookies próprios para rastreamento ou criação de perfis de usuário.
+      No entanto, alguns recursos de terceiros incorporados podem utilizar cookies técnicos ou de contagem de acessos.
+      Confira abaixo:
+    </p>
+
+    <table class="cookie-table">
+      <thead>
+        <tr>
+          <th>Recurso / Serviço</th>
+          <th>Finalidade</th>
+          <th>Dado coletado</th>
+          <th>Controlador</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>hits.seeyoufarm.com</strong></td>
+          <td>Contador de acessos anônimos</td>
+          <td>Acesso anônimo (sem identificação pessoal)</td>
+          <td>Seeyoufarm</td>
+        </tr>
+        <tr>
+          <td><strong>Google Fonts</strong></td>
+          <td>Carregamento de fontes tipográficas</td>
+          <td>IP do dispositivo (temporário, via requisição HTTP)</td>
+          <td>Google LLC</td>
+        </tr>
+        <tr>
+          <td><strong>VLibras</strong></td>
+          <td>Acessibilidade em Língua Brasileira de Sinais (Libras)</td>
+          <td>Nenhum dado pessoal</td>
+          <td>Governo Federal (UFPB/RNPI)</td>
+        </tr>
+        <tr>
+          <td><strong>GitHub Pages</strong></td>
+          <td>Hospedagem da plataforma</td>
+          <td>Logs de acesso anônimos (padrão de servidores web)</td>
+          <td>GitHub, Inc.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      Esses serviços são independentes e possuem suas próprias políticas de privacidade, sobre as quais o
+      desenvolvedor desta plataforma não tem controle direto.
+    </p>
+  </section>
+
+  <!-- 3. SERVIÇOS DE TERCEIROS -->
+  <section class="section" id="sec-terceiros">
+    <div class="section-header">
+      <div class="section-icon ic-teal">🔗</div>
+      <div>
+        <div class="section-num">Seção 03</div>
+        <h2>Serviços e Links de Terceiros</h2>
+      </div>
+    </div>
+
+    <p>
+      A plataforma pode conter links para jogos, recursos ou páginas externas. Ao acessar esses links, o usuário
+      sairá do ambiente da EDUC Games e estará sujeito às políticas de privacidade e termos de uso do respectivo
+      serviço externo.
+    </p>
+    <ul>
+      <li>A plataforma não se responsabiliza pelo conteúdo ou práticas de privacidade de sites de terceiros.</li>
+      <li>Links externos são claramente identificados e abertos em nova aba sempre que possível.</li>
+      <li>O usuário tem total liberdade para não acessar links externos que não sejam de sua preferência.</li>
+    </ul>
+  </section>
+
+  <!-- 4. CONTEÚDO -->
+  <section class="section" id="sec-conteudo">
+    <div class="section-header">
+      <div class="section-icon ic-purple">🎮</div>
+      <div>
+        <div class="section-num">Seção 04</div>
+        <h2>Conteúdo da Plataforma</h2>
+      </div>
+    </div>
+
+    <p>
+      Todo o conteúdo da EDUC Games tem finalidade <span class="pill pill-teal">educacional</span>, mas
+      <strong>nem todo ele é gratuito</strong>. A plataforma se organiza em três categorias, sempre identificadas
+      antes do acesso:
+    </p>
+    <ul>
+      <li><strong>Jogos educacionais — <span class="pill pill-green">gratuitos</span>:</strong> o acervo pedagógico alinhado à BNCC, de acesso livre, sem cadastro e sem cobrança.</li>
+      <li><strong>Jogos premium — <span class="pill pill-amber">pagos</span>:</strong> títulos com conteúdo estendido, cujo acesso depende de aquisição. Ficam sinalizados na plataforma e nunca são cobrados sem que o usuário saiba de antemão.</li>
+      <li><strong>Ferramentas e jogos no Scratch — <span class="pill pill-green">gratuitos por enquanto</span>:</strong> disponibilizados sem custo no momento, sem garantia de que permanecerão assim. Caso passem a ser pagos, o aviso será dado na própria plataforma antes da mudança, e o que já tiver sido adquirido não é afetado.</li>
+    </ul>
+    <ul>
+      <li>Os jogos são desenvolvidos e curados pelo Professor Sebastião Alves de Almeida, com fins pedagógicos.</li>
+      <li>O conteúdo é voltado para estudantes de diversos níveis de ensino.</li>
+      <li>Não há publicidade paga, banners de terceiros nem patrocínio oculto na plataforma. A única forma de monetização é a venda direta dos jogos premium.</li>
+      <li>Os jogos que redirecionam para páginas externas são de responsabilidade de seus respectivos desenvolvedores.</li>
+    </ul>
+    <p>
+      A reprodução do conteúdo desta plataforma para fins educacionais é permitida, desde que haja a devida
+      atribuição ao autor: <strong>Prof. Sebastião Alves de Almeida</strong>.
+    </p>
+  </section>
+
+  <!-- 5. PAGAMENTOS -->
+  <section class="section" id="sec-pagamentos">
+    <div class="section-header">
+      <div class="section-icon ic-amber">💳</div>
+      <div>
+        <div class="section-num">Seção 05</div>
+        <h2>Jogos Premium, Pagamentos e Reembolso</h2>
+      </div>
+    </div>
+
+    <p>
+      Os jogos premium são comercializados pelo <strong>Professor Sebastião Alves de Almeida</strong>, na condição de
+      Microempreendedor Individual, sob a marca <strong>EDUC Games</strong>. A relação de compra é regida pelo
+      <span class="pill pill-teal">Código de Defesa do Consumidor — Lei nº 8.078/1990</span>.
+    </p>
+
+    <h3 style="font-size:0.95rem;margin:18px 0 8px;color:#1e3a5f;">Como funciona a compra</h3>
+    <ul>
+      <li>O preço de cada jogo premium é exibido antes da compra, em reais, sem taxas ocultas.</li>
+      <li>O pagamento é feito por meio de intermediador de pagamentos externo, no ambiente dele — a EDUC Games não opera cartões nem contas bancárias.</li>
+      <li>Confirmado o pagamento, o comprador recebe o acesso ao jogo adquirido no e-mail informado durante a compra.</li>
+      <li class="info">O acesso é pessoal e intransferível. O código ou link recebido não deve ser revendido, publicado ou compartilhado publicamente.</li>
+      <li class="info">Escolas e professores que queiram usar um jogo premium com uma turma inteira devem solicitar condições específicas pelo e-mail de contato.</li>
+    </ul>
+
+    <h3 style="font-size:0.95rem;margin:18px 0 8px;color:#1e3a5f;">Direito de arrependimento e reembolso</h3>
+    <ul>
+      <li>Conforme o <strong>art. 49 do Código de Defesa do Consumidor</strong>, a compra pode ser cancelada em até <strong>7 dias corridos</strong> contados do recebimento do acesso, com devolução integral do valor pago.</li>
+      <li>Para exercer esse direito, basta escrever para o e-mail de contato informando a compra. Não é preciso justificar o motivo.</li>
+      <li>Falhas técnicas que impeçam o uso do jogo adquirido dão direito a correção, novo envio do acesso ou devolução do valor, à escolha do comprador.</li>
+      <li class="info">O prazo de processamento da devolução depende do meio de pagamento utilizado e do intermediador.</li>
+    </ul>
+
+    <h3 style="font-size:0.95rem;margin:18px 0 8px;color:#1e3a5f;">Dados tratados na compra</h3>
+    <ul>
+      <li class="info">Nas compras, a EDUC Games trata apenas o <strong>e-mail</strong> e o <strong>registro da aquisição</strong>, com a finalidade de entregar o produto, prestar suporte e cumprir obrigações fiscais — base legal do art. 7º, V e II da LGPD (execução de contrato e obrigação legal).</li>
+      <li class="info">Esses dados não são vendidos, cedidos nem usados para publicidade.</li>
+      <li class="info">O comprador pode solicitar, a qualquer momento, confirmação, acesso, correção ou eliminação dos seus dados, pelo e-mail de contato, ressalvado o que a legislação fiscal obrigue a conservar.</li>
+      <li>Quem apenas navega e usa o conteúdo gratuito continua sem fornecer qualquer dado.</li>
+    </ul>
+  </section>
+
+  <!-- 6. TERMOS DE USO -->
+  <section class="section" id="sec-termos">
+    <div class="section-header">
+      <div class="section-icon ic-navy">⚖️</div>
+      <div>
+        <div class="section-num">Seção 06</div>
+        <h2>Termos de Uso</h2>
+      </div>
+    </div>
+
+    <p>
+      Ao acessar e utilizar a plataforma EDUC Games, o usuário concorda com os seguintes termos:
+    </p>
+    <ul>
+      <li><strong>Uso educacional:</strong> A plataforma deve ser utilizada exclusivamente para fins de aprendizagem e entretenimento educativo.</li>
+      <li><strong>Uso pessoal:</strong> O conteúdo gratuito é aberto a qualquer pessoa, sem necessidade de cadastro. Os jogos premium exigem aquisição e o acesso é pessoal e intransferível.</li>
+      <li><strong>Licença de uso:</strong> A compra de um jogo premium concede licença de uso pessoal e não onerosa, sem transferência de propriedade intelectual. É vedado revender, redistribuir, publicar o código de acesso ou reproduzir o jogo para terceiros.</li>
+      <li><strong>Preços e disponibilidade:</strong> Preços podem ser alterados a qualquer tempo, sem efeito retroativo sobre compras já realizadas. Conteúdos hoje gratuitos — inclusive as ferramentas e os jogos no Scratch — podem passar a ser pagos no futuro, com aviso prévio na plataforma.</li>
+      <li><strong>Boa conduta:</strong> É proibido o uso da plataforma para fins ilícitos, ofensivos ou que contrariem a legislação brasileira vigente.</li>
+      <li><strong>Disponibilidade:</strong> A plataforma é oferecida "como está" (as is), sem garantia de disponibilidade ininterrupta. Manutenções podem ocorrer sem aviso prévio.</li>
+      <li><strong>Propriedade intelectual:</strong> Os materiais desenvolvidos pelo Professor Sebastião estão protegidos pela Lei de Direitos Autorais (Lei nº 9.610/1998). Reprodução com fins comerciais é proibida sem autorização expressa.</li>
+      <li><strong>Isenção de responsabilidade:</strong> O desenvolvedor não se responsabiliza por eventuais danos decorrentes do uso da plataforma ou de seus links externos.</li>
+    </ul>
+  </section>
+
+  <!-- 7. CRIANÇAS -->
+  <section class="section" id="sec-criancas">
+    <div class="section-header">
+      <div class="section-icon ic-coral">👧</div>
+      <div>
+        <div class="section-num">Seção 07</div>
+        <h2>Proteção de Crianças e Adolescentes</h2>
+      </div>
+    </div>
+
+    <p>
+      A EDUC Games é uma plataforma pensada para o ambiente escolar, incluindo estudantes de todas as idades.
+      Por esse motivo, adotamos os seguintes compromissos em relação ao público infanto-juvenil:
+    </p>
+    <ul>
+      <li>Não coletamos nenhum dado de crianças ou adolescentes, conforme previsto no art. 14 da LGPD.</li>
+      <li class="info">Menores de 18 anos não devem realizar compras de jogos premium sem o consentimento e o acompanhamento de um dos pais ou do responsável legal, que é quem contrata.</li>
+      <li>Não exibimos publicidade direcionada a crianças.</li>
+      <li>Todo o conteúdo da plataforma é classificado como educacional e adequado ao contexto escolar.</li>
+      <li>Pais, responsáveis e educadores podem utilizar a plataforma com seus filhos e alunos com total segurança.</li>
+    </ul>
+    <p>
+      Em caso de dúvidas relacionadas ao uso da plataforma por menores — inclusive para cancelar uma compra feita
+      por um menor sem autorização —, os responsáveis podem entrar em contato pelo e-mail
+      <strong>educgamesedu@gmail.com</strong>.
+    </p>
+  </section>
+
+  <!-- 8. ALTERAÇÕES -->
+  <section class="section" id="sec-alteracoes">
+    <div class="section-header">
+      <div class="section-icon ic-teal">🔄</div>
+      <div>
+        <div class="section-num">Seção 08</div>
+        <h2>Alterações nesta Política</h2>
+      </div>
+    </div>
+
+    <p>
+      Esta Política de Privacidade e Termos de Uso podem ser atualizados periodicamente para refletir melhorias
+      na plataforma ou alterações na legislação aplicável.
+    </p>
+    <ul>
+      <li class="info">A data da última atualização sempre será informada no topo desta página.</li>
+      <li class="info">Alterações substanciais serão sinalizadas na própria plataforma principal.</li>
+      <li class="info">O uso contínuo da plataforma após atualizações implica na aceitação das novas condições.</li>
+    </ul>
+    <p>
+      Como a plataforma não mantém lista de contatos dos visitantes, não é possível notificar todos os usuários
+      diretamente sobre mudanças — recomendamos revisar esta página periodicamente. Quem adquiriu um jogo premium
+      é comunicado pelo e-mail informado na compra sempre que a alteração afetar o produto adquirido.
+    </p>
+  </section>
+
+  <!-- 9. CONTATO -->
+  <section class="section" id="sec-contato">
+    <div class="section-header">
+      <div class="section-icon ic-navy">✉️</div>
+      <div>
+        <div class="section-num">Seção 09</div>
+        <h2>Contato</h2>
+      </div>
+    </div>
+
+    <p>
+      Em caso de dúvidas, sugestões ou solicitações relacionadas a esta política, entre em contato com o
+      responsável pela plataforma:
+    </p>
+    <p>
+      <strong>Responsável:</strong> Professor Sebastião Alves de Almeida<br>
+      <strong>Função:</strong> Desenvolvedor, curador da EDUC Games e encarregado pelo tratamento de dados<br>
+      <strong>E-mail:</strong> <span class="pill pill-amber">educgamesedu@gmail.com</span><br>
+      <strong>Plataforma:</strong> <span class="pill pill-teal">https://educgameducacional.web.app/menu1/</span>
+    </p>
+    <p>
+      Use este e-mail para dúvidas sobre a política, suporte a jogos premium, pedidos de reembolso dentro do prazo
+      de arrependimento e solicitações previstas na LGPD (confirmação, acesso, correção ou eliminação de dados).
+      O prazo de resposta é de até <strong>15 dias</strong>.
+    </p>
+
+    <a class="contact-card" href="mailto:educgamesedu@gmail.com">
+      <div class="cc-icon">✉️</div>
+      <div class="cc-text">
+        <h4>educgamesedu@gmail.com</h4>
+        <p>Contato oficial da EDUC Games — suporte, compras, reembolso e dados pessoais</p>
+      </div>
+    </a>
+
+    <a class="contact-card" href="http://lattes.cnpq.br/9094218444915879" target="_blank" rel="noopener">
+      <div class="cc-icon">📄</div>
+      <div class="cc-text">
+        <h4>Currículo Lattes — Prof. Sebastião Alves de Almeida</h4>
+        <p>lattes.cnpq.br/9094218444915879 — Clique para acessar o perfil acadêmico</p>
+      </div>
+    </a>
+  </section>
+
+</div><!-- /content -->
+
+<!-- ── RODAPÉ ─────────────────────────────────────────────────── -->
+<footer>
+  Desenvolvido com 💙 para a <strong>educação</strong> &nbsp;·&nbsp;
+  Jogos educacionais gratuitos e jogos premium pagos — todos de uso educacional.<br>
+  Desenvolvido pelo <strong>Professor Sebastião Alves de Almeida.</strong>
+  <br><br>
+  <a href="mailto:educgamesedu@gmail.com">✉️ educgamesedu@gmail.com</a>
+  &nbsp;·&nbsp;
+  <a href="http://lattes.cnpq.br/9094218444915879" target="_blank" rel="noopener">📄 Visualizar Currículo Lattes</a>
+  &nbsp;·&nbsp;
+  <a href="https://educgameducacional.web.app/menu1/" target="_blank" rel="noopener">🏠 Voltar à Plataforma</a>
+</footer>
+
+</body>
+</html>
